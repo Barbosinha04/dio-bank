@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Banco local e pasta instance do Flask
+instance/
+*.sqlite
+*.sqlite3
+*.db
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Segredos e editores
+.env
+.vscode/
+.idea/
+.claude/

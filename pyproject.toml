@@ -1,0 +1,29 @@
+[project]
+name = "dio-bank"
+version = "1.0.0"
+description = "API REST em Flask com JWT, perfis de acesso, CRUD de usuários e posts e um front-end em JavaScript puro."
+authors = [{ name = "Gabriel Vendiciano" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask (>=3.0)",
+    "flask-sqlalchemy (>=3.1)",
+    "sqlalchemy (>=2.0)",
+    "flask-migrate (>=4.0)",
+    "flask-jwt-extended (>=4.6)",
+]
+
+[project.optional-dependencies]
+dev = ["pytest (>=8.0)", "pytest-mock (>=3.12)"]
+
+[tool.poetry]
+packages = [{ include = "dio_bank", from = "src" }]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

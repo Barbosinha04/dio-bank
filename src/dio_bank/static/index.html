@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIO Bank</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Tela de login -->
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="card login-card" novalidate>
+      <div class="brand brand-lg"><span class="brand-mark">◆</span> DIO Bank</div>
+      <p class="muted">Entre para acessar o painel.</p>
+
+      <label>Usuário
+        <input name="username" autocomplete="username" required>
+      </label>
+      <label>Senha
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+
+      <p id="login-error" class="form-error" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      <p class="hint">Primeiro acesso? Use <code>admin</code> / <code>admin</code>.</p>
+    </form>
+  </main>
+
+  <!-- Painel -->
+  <div id="app-view" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◆</span> DIO Bank</div>
+      <nav class="tabs">
+        <button class="tab is-active" data-tab="posts">Posts</button>
+        <button class="tab" data-tab="users" data-admin-only>Usuários</button>
+      </nav>
+      <div class="session">
+        <span id="session-name" class="session-name"></span>
+        <span id="session-role" class="badge"></span>
+        <button id="logout" class="btn btn-ghost">Sair</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Posts -->
+      <section id="posts-tab" class="tab-panel">
+        <form id="post-form" class="card composer" novalidate>
+          <h2>Novo post</h2>
+          <input name="title" placeholder="Título" maxlength="150" required>
+          <textarea name="body" rows="3" placeholder="Escreva algo..." required></textarea>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Publicar</button>
+          </div>
+        </form>
+        <div id="post-list" class="post-list"></div>
+      </section>
+
+      <!-- Usuários (admin) -->
+      <section id="users-tab" class="tab-panel" hidden>
+        <form id="user-form" class="card user-form" novalidate>
+          <h2>Novo usuário</h2>
+          <div class="grid">
+            <input name="username" placeholder="Usuário" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Senha" required>
+            <select name="role_id" class="role-select" required></select>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Criar usuário</button>
+          </div>
+        </form>
+
+        <div class="card table-card">
+          <table>
+            <thead>
+              <tr><th>#</th><th>Usuário</th><th>Email</th><th>Perfil</th><th></th></tr>
+            </thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal de edição de post -->
+  <dialog id="post-dialog" class="card dialog">
+    <form method="dialog" id="post-edit-form" novalidate>
+      <h2>Editar post</h2>
+      <input name="title" maxlength="150" required>
+      <textarea name="body" rows="5" required></textarea>
+      <div class="actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn-primary" value="save">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de edição de usuário -->
+  <dialog id="user-dialog" class="card dialog">
+    <form method="dialog" id="user-edit-form" novalidate>
+      <h2>Editar usuário</h2>
+      <label>Usuário <input name="username" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Perfil <select name="role_id" class="role-select"></select></label>
+      <label>Nova senha <input name="password" type="password" placeholder="Deixe em branco para manter"></label>
+      <div class="actions">
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn btn-primary" value="save">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
