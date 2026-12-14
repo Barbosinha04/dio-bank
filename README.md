@@ -1,6 +1,23 @@
+<div align="center">
+
 # ◆ DIO Bank
 
+**API REST em Flask com JWT, perfis de acesso, CRUD de usuários e posts e um front-end em JavaScript puro.**
+
+![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3-000000?style=for-the-badge&logo=flask&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-auth-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+
 [![tests](https://github.com/Barbosinha04/dio-bank/actions/workflows/tests.yml/badge.svg)](https://github.com/Barbosinha04/dio-bank/actions/workflows/tests.yml)
+![Testes](https://img.shields.io/badge/testes-44-22c55e?style=flat-square)
+![Migrations](https://img.shields.io/badge/migrations-Alembic-6BA81E?style=flat-square)
+
+</div>
+
+---
 
 Projeto de estudo do curso de **Python Backend da DIO**: uma API REST em **Flask** com autenticação **JWT**, perfis de acesso (admin e normal), CRUD de usuários e de posts, banco versionado com **migrations** e um **front-end em JavaScript puro** servido pela própria aplicação.
 
